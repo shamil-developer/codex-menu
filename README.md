@@ -6,6 +6,10 @@ macOS 13 or later · Apple Silicon and Intel · 8 interface languages
 
 ![Codex Menu interface illustration: a menu bar indicator and a card with weekly and five-hour limits](docs/preview.svg)
 
+[![Download for macOS](docs/download-macos.svg)](https://github.com/shamil-developer/codex-menu/releases/latest/download/Codex-Menu.dmg)
+
+One disk image for Apple Silicon and Intel. The app is not notarized. macOS may ask you to confirm the first launch.
+
 ## What it shows
 
 - **Remaining usage.** The menu bar shows one percentage. If Codex reports two limits, it shows the one with the lower percentage remaining.
@@ -15,12 +19,22 @@ macOS 13 or later · Apple Silicon and Intel · 8 interface languages
 
 ## Run on your Mac
 
-You need **macOS 13 or later**, on Apple Silicon or Intel. Install Codex for macOS or the Codex CLI, then sign in. To build from source, install Xcode Command Line Tools with Swift 5.9 or later. You do not need the full Xcode app.
+You need **macOS 13 or later**, on Apple Silicon or Intel. Install Codex for macOS or the Codex CLI, then sign in.
 
-1. Clone this repository.
-2. Open Terminal in the project folder.
-3. Run `make run`.
-4. Find Codex Menu in the menu bar.
+### Install the app
+
+1. Download and open `Codex-Menu.dmg`.
+2. Drag **Codex Menu** into **Applications**.
+3. Open **Codex Menu** from Applications. The indicator appears in the menu bar, not in the Dock.
+
+If macOS blocks the first launch, follow [Apple’s instructions for apps that are not notarized](https://support.apple.com/en-us/102445). After you try to open the app, go to **System Settings → Privacy & Security** and select **Open Anyway** if you trust the download.
+
+### Build from source
+
+1. Install Xcode Command Line Tools with Swift 5.9 or later. You do not need the full Xcode app.
+2. Clone this repository.
+3. Open Terminal in the project folder.
+4. Run `make run`.
 
 | Command | Result |
 | --- | --- |
