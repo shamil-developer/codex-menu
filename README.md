@@ -1,6 +1,8 @@
 # Codex Menu
 
-A native **macOS menu bar app for OpenAI Codex usage**. See your remaining rate limit and the next reset time without opening Codex.
+**See your OpenAI Codex usage limits and reset times in the macOS menu bar.** Codex Menu is a small, native app focused on Codex: no dashboard to open and no API key to configure.
+
+macOS 13 or later · Apple Silicon and Intel · 8 interface languages
 
 ![Codex Menu interface illustration: a menu bar indicator and a card with weekly and five-hour limits](docs/preview.svg)
 
