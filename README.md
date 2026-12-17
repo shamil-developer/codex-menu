@@ -45,4 +45,4 @@ Codex Menu uses your existing Codex sign-in. It does not ask for an API key, sta
 
 ## License
 
-[MIT](LICENSE). Codex Menu is unofficial and is not affiliated with OpenAI. The app can show the icon from your installed Codex app; the repository does not include that icon.
+[MIT](LICENSE). Codex Menu is unofficial and is not affiliated with OpenAI. The preview uses the Codex icon to identify the installed app. Codex and its icon belong to OpenAI. Codex Menu loads the icon locally and does not bundle it with the app.
