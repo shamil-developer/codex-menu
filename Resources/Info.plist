@@ -5,9 +5,10 @@
 <key>CFBundleExecutable</key><string>CodexMenu</string>
 <key>CFBundleIdentifier</key><string>dev.codexmenu.local</string>
 <key>CFBundleName</key><string>Codex Menu</string>
+<key>CFBundleIconFile</key><string>AppIcon.icns</string>
 <key>CFBundlePackageType</key><string>APPL</string>
-<key>CFBundleShortVersionString</key><string>0.5.0</string>
-<key>CFBundleVersion</key><string>6</string>
+<key>CFBundleShortVersionString</key><string>0.5.1</string>
+<key>CFBundleVersion</key><string>7</string>
 <key>LSMinimumSystemVersion</key><string>13.0</string>
 <key>LSUIElement</key><true/>
 </dict></plist>

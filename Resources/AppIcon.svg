@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-labelledby="title">
+  <title id="title">Codex Menu robot</title>
+  <defs>
+    <linearGradient id="tile" x1="0" x2="1" y1="0" y2="1">
+      <stop stop-color="#6b4bc9"/>
+      <stop offset="1" stop-color="#33216c"/>
+    </linearGradient>
+    <linearGradient id="stroke" x1="0" x2="0" y1="0" y2="1">
+      <stop stop-color="#fff5ff"/>
+      <stop offset="1" stop-color="#d8c1ff"/>
+    </linearGradient>
+    <linearGradient id="face" x1="0" x2="0" y1="0" y2="1">
+      <stop stop-color="#53378f"/>
+      <stop offset="1" stop-color="#3c256e"/>
+    </linearGradient>
+  </defs>
+  <rect x="101" y="115" width="822" height="822" rx="194" fill="#17102d" opacity=".14"/>
+  <rect x="100" y="100" width="824" height="824" rx="194" fill="url(#tile)"/>
+  <rect x="114" y="114" width="796" height="796" rx="180" fill="none" stroke="#e9d7ff" stroke-width="8" opacity=".24"/>
+  <path d="M512 387v-88" fill="none" stroke="#efe2ff" stroke-width="37" stroke-linecap="round"/>
+  <circle cx="512" cy="292" r="27" fill="#f3e7ff"/>
+  <rect x="276" y="382" width="472" height="318" rx="113" fill="url(#face)" stroke="url(#stroke)" stroke-width="40"/>
+  <circle cx="429" cy="541" r="38" fill="#f2e6ff"/>
+  <circle cx="595" cy="541" r="38" fill="#f2e6ff"/>
+</svg>
