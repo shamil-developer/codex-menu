@@ -23,7 +23,7 @@
   <circle cx="784" cy="145" r="127" fill="#604990" opacity=".19"/>
   <circle cx="820" cy="252" r="70" fill="#8f6cd0" opacity=".10"/>
   <g font-family="-apple-system, BlinkMacSystemFont, Helvetica, sans-serif">
-    <use xlink:href="#codex-icon" x="48" y="73"/>
+    <use xlink:href="#codex-icon" transform="translate(40.4 65.4) scale(1.27)"/>
     <g transform="translate(119 73)">
       <rect width="56" height="56" rx="16" fill="#3c2b64" stroke="#7660a7"/>
       <g fill="none" stroke="#d7bbff" stroke-width="2.4" stroke-linecap="round">
