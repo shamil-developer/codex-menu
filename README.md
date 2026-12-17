@@ -1,0 +1,48 @@
+# Codex Menu
+
+A native **macOS menu bar app for OpenAI Codex usage**. See your remaining rate limit and the next reset time without opening Codex.
+
+![Codex Menu interface illustration: a menu bar indicator and a card with weekly and five-hour limits](docs/preview.svg)
+
+## What it shows
+
+- **Remaining usage.** The menu bar shows one percentage. If Codex reports two limits, it shows the one with the lower percentage remaining.
+- **Reset times.** Hover over the indicator to see each limit and when it resets. If Codex reports extra resets, the card also shows their count and any expiry dates.
+- **Connection status.** A green dot means the last request succeeded. A red dot means the app cannot read fresh data. Hover over the indicator to see the reason.
+- **Eight languages.** English, Russian, Spanish, French, German, Portuguese, Japanese, and Simplified Chinese. The app follows your macOS language settings and uses English if no supported language matches.
+
+## Run on your Mac
+
+You need **macOS 13 or later**, on Apple Silicon or Intel. Install Codex for macOS or the Codex CLI, then sign in. To build from source, install Xcode Command Line Tools with Swift 5.9 or later. You do not need the full Xcode app.
+
+1. Clone this repository.
+2. Open Terminal in the project folder.
+3. Run `make run`.
+4. Find Codex Menu in the menu bar.
+
+| Command | Result |
+| --- | --- |
+| `make run` | Build and open the app. |
+| `make build` | Build the universal app at `dist/Codex Menu.app`. |
+| `make test` | Run the unit tests with sample data. No Codex account is needed. |
+| `make help` | List the available commands. |
+
+The local build is signed ad hoc and is not notarized. macOS can block the first launch if you copy this build to another Mac.
+
+## Settings and troubleshooting
+
+Right-click the indicator and select **Settings**. The window shows the Codex executable and the check interval. Choose **30 seconds**, **1 minute** (the default), or **5 minutes**.
+
+If Codex is not found, select **Choose File…**. For the CLI, run `command -v codex` in Terminal to find the file. The desktop app includes its executable at `Codex.app/Contents/Resources/codex`.
+
+For diagnostics, open **Console** and filter for `dev.codexmenu.local`. macOS manages log retention. The app does not log credentials, account data, or response bodies.
+
+## How it works
+
+The app reads limits through the local Codex app server. It reads them at startup, when you open the card, and at the selected interval. It also listens for limit updates.
+
+Codex Menu uses your existing Codex sign-in. It does not ask for an API key, start a model, or use a reset.
+
+## License
+
+[MIT](LICENSE). Codex Menu is unofficial and is not affiliated with OpenAI. The app can show the icon from your installed Codex app; the repository does not include that icon.

@@ -1,0 +1,20 @@
+.DS_Store
+.build/
+.swiftpm/
+dist/
+*.xcuserstate
+xcuserdata/
+.env
+.env.*
+
+# Local build products and diagnostics
+*.app/
+*.dmg
+*.zip
+*.log
+
+# Local tool settings and signing files
+.opencommit
+.opencommitrc
+*.p12
+*.mobileprovision
