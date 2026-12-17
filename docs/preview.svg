@@ -26,33 +26,49 @@
     <text x="48" y="186" font-size="46" font-weight="700" fill="#fff">Codex Menu</text>
     <text x="50" y="228" font-size="20" fill="#dfd5f7">Your limit at a glance.</text>
     <text x="50" y="256" font-size="16" fill="#c6b8e4">A small, native macOS menu bar app.</text>
-    <rect x="50" y="288" width="146" height="29" rx="14.5" fill="#3a2a61" stroke="#68518f"/>
-    <text x="66" y="307" font-size="12" font-weight="600" letter-spacing="1.5" fill="#ebddff">INTERFACE PREVIEW</text>
+    <rect x="50" y="288" width="172" height="29" rx="14.5" fill="#3a2a61" stroke="#68518f"/>
+    <text x="136" y="307" text-anchor="middle" font-size="12" font-weight="600" letter-spacing="1.25" fill="#ebddff">INTERFACE PREVIEW</text>
 
-    <g transform="translate(475 48)">
-      <rect width="365" height="45" rx="13" fill="#252036" stroke="#5d5078"/>
-      <g fill="#a99abb" opacity=".65"><circle cx="20" cy="23" r="3"/><circle cx="33" cy="23" r="3"/><circle cx="46" cy="23" r="3"/></g>
-      <rect x="226" y="10" width="121" height="25" rx="12.5" fill="#513872"/>
-      <rect x="237" y="16" width="13" height="11" rx="3" fill="none" stroke="#e1c8ff"/>
-      <path d="M243.5 16v-3" stroke="#e1c8ff" stroke-linecap="round"/>
-      <circle cx="241" cy="21.5" r="1" fill="#e1c8ff"/><circle cx="246" cy="21.5" r="1" fill="#e1c8ff"/>
-      <text x="259" y="27" font-size="13" font-weight="600" fill="#fff">24% · 5 h</text>
-      <circle cx="334" cy="22.5" r="3.5" fill="#81e6a5"/>
+    <g transform="translate(431 48)">
+      <!-- macOS menu bar context, with Codex Menu alongside the clock. -->
+      <rect width="421" height="40" rx="11" fill="#201c2b" stroke="#514761"/>
+      <g fill="#f3eff8" transform="translate(15 11) scale(.74)">
+        <path d="M12.1 4.7C12.2 2.4 13.8.7 16 .3c.2 2.1-1.6 4.4-3.9 4.4ZM20.4 16.4c-.5 1.3-2.1 4.8-4 4.8-1 0-1.5-.6-3-.6-1.5 0-2.1.6-3.1.6-1.8 0-3.3-3.1-3.9-4.5-2-4.9-.5-9 2.7-10.1 1.9-.6 3.2.6 4.3.6 1 0 2.6-1.2 4.3-.6 1 .3 1.9 1 2.4 1.8-3 1.8-2.7 6.1.3 8Z"/>
+      </g>
+      <g font-size="12" fill="#f3eff8">
+        <text x="43" y="25" font-weight="700">Finder</text>
+        <text x="93" y="25">File</text>
+        <text x="125" y="25">Edit</text>
+        <text x="160" y="25">View</text>
+        <text x="405" y="25" text-anchor="end">Thu Dec 17 2:30 PM</text>
+      </g>
+      <rect x="206" y="10" width="87" height="20" rx="10" fill="#594578" stroke="#7b629c" stroke-width=".65"/>
+      <g fill="none" stroke="#d7bbff" stroke-width="1" stroke-linecap="round">
+        <rect x="213" y="17" width="10" height="7.3" rx="2.2"/>
+        <path d="M218 17v-2"/>
+      </g>
+      <g fill="#e1ceff"><circle cx="216.3" cy="20.7" r=".75"/><circle cx="220" cy="20.7" r=".75"/></g>
+      <text x="229" y="24" font-size="11" font-weight="600" fill="#fff">24% · 5 h</text>
+      <circle cx="285" cy="20" r="2.5" fill="#81e6a5"/>
 
-      <rect x="31" y="58" width="334" height="208" rx="16" fill="#252036" stroke="#5d5078"/>
-      <text x="52" y="87" font-size="17" font-weight="650" fill="#fff">Codex</text>
-      <circle cx="343" cy="81" r="3.5" fill="#81e6a5"/>
-      <text x="52" y="119" font-size="14" fill="#e9ddff">Weekly limit</text>
-      <text x="344" y="119" font-size="16" font-weight="700" text-anchor="end" fill="#fff">72%</text>
-      <rect x="52" y="130" width="292" height="5" rx="2.5" fill="#4a3a63"/>
-      <rect x="52" y="130" width="210" height="5" rx="2.5" fill="url(#accent)"/>
-      <text x="52" y="155" font-size="12" fill="#c6b8e4">Reset: Dec 20, 2:30 PM</text>
-      <text x="52" y="186" font-size="14" fill="#e9ddff">Limit: 5 h</text>
-      <text x="344" y="186" font-size="16" font-weight="700" text-anchor="end" fill="#fff">24%</text>
-      <rect x="52" y="197" width="292" height="5" rx="2.5" fill="#4a3a63"/>
-      <rect x="52" y="197" width="70" height="5" rx="2.5" fill="url(#accent)"/>
-      <text x="52" y="222" font-size="12" fill="#c6b8e4">Reset: Today, 4:30 PM</text>
-      <text x="52" y="249" font-size="11" fill="#c6b8e4">Example data</text>
+      <!-- Match the app's single card, two reported windows, and built-in icon fallback. -->
+      <rect x="113.5" y="49" width="272" height="207" rx="13" fill="#27242d" stroke="#57505e"/>
+      <g fill="none" stroke="#ba96f0" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m134 67-5 5 5 5m10-10 5 5-5 5m-3-7-3 8"/>
+      </g>
+      <text x="155" y="78" font-size="15" font-weight="650" fill="#fff">Codex</text>
+      <circle cx="366.5" cy="72.5" r="3.5" fill="#81e6a5"/>
+      <text x="129" y="113" font-size="14" font-weight="500" fill="#f3eff8">Weekly limit</text>
+      <text x="370" y="113" font-size="23" font-weight="650" text-anchor="end" fill="#fff">72%</text>
+      <rect x="129" y="122" width="241" height="5" rx="2.5" fill="#4a3a63"/>
+      <rect x="129" y="122" width="173.52" height="5" rx="2.5" fill="url(#accent)"/>
+      <text x="129" y="146" font-size="12" fill="#c6bdcf">Reset: Dec 20, 2026 at 2:30 PM</text>
+      <text x="129" y="184" font-size="14" font-weight="500" fill="#f3eff8">Limit: 5 h</text>
+      <text x="370" y="184" font-size="23" font-weight="650" text-anchor="end" fill="#fff">24%</text>
+      <rect x="129" y="193" width="241" height="5" rx="2.5" fill="#4a3a63"/>
+      <rect x="129" y="193" width="57.84" height="5" rx="2.5" fill="url(#accent)"/>
+      <text x="129" y="217" font-size="12" fill="#c6bdcf">Reset: Dec 17, 2026 at 4:30 PM</text>
+      <text x="249.5" y="278" text-anchor="middle" font-size="11" fill="#d0c3e6">Illustration with example data</text>
     </g>
   </g>
 </svg>
