@@ -28,6 +28,7 @@ Sign in to the Codex desktop app or CLI. **Codex Menu** reads limits from the lo
 | **Hover or click** | See all limits, reset times and available extra resets. |
 | **Right-click** | Choose **Settings** or **Quit**. |
 | **Settings** | Choose the Codex executable and set the refresh interval to 30 seconds, 1 minute (default) or 5 minutes. |
+| **Settings → Proxy URL** | Enter an HTTP or HTTPS proxy URL without credentials and click **Apply**. Clear the field and click **Apply** to restore the default network settings. |
 
 On first launch, Codex Menu adds itself to **Open at Login**. Remove it in **System Settings → General → Login Items & Extensions** and it stays off.
 

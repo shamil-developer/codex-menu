@@ -4,6 +4,10 @@
 "path" = "Codex 路径";
 "no_file" = "未选择文件";
 "choose" = "选择文件…";
+"proxy" = "代理 URL";
+"apply_proxy" = "应用";
+"proxy_help" = "留空即可使用常规网络设置。";
+"invalid_proxy" = "请输入不含用户名和密码的 HTTP 或 HTTPS 代理 URL。";
 "frequency" = "检查间隔";
 "seconds" = "30 秒";
 "minute" = "1 分钟";

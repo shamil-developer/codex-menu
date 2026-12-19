@@ -4,6 +4,10 @@
 "path" = "Codex のパス";
 "no_file" = "ファイルが選択されていません";
 "choose" = "ファイルを選択…";
+"proxy" = "プロキシURL";
+"apply_proxy" = "適用";
+"proxy_help" = "空欄のままにすると、通常のネットワーク設定を使用します。";
+"invalid_proxy" = "ユーザー名とパスワードを含まないHTTPまたはHTTPSのプロキシURLを入力してください。";
 "frequency" = "確認間隔";
 "seconds" = "30 秒";
 "minute" = "1 分";

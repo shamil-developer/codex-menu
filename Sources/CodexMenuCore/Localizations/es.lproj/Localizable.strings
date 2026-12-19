@@ -4,6 +4,10 @@
 "path" = "Ruta de Codex";
 "no_file" = "No hay ningún archivo seleccionado";
 "choose" = "Elegir archivo…";
+"proxy" = "URL del proxy";
+"apply_proxy" = "Aplicar";
+"proxy_help" = "Deja el campo vacío para usar la configuración de red habitual.";
+"invalid_proxy" = "Introduce la URL de un proxy HTTP o HTTPS sin nombre de usuario ni contraseña.";
 "frequency" = "Comprobar cada";
 "seconds" = "30 segundos";
 "minute" = "1 minuto";
