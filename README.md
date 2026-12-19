@@ -8,18 +8,15 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-7956CC?labelColor=30254A" alt="MIT license"></a>
 </p>
 
-<p align="center">
-  <a name="install-with-homebrew"></a>
-  <img src="docs/brew.svg" width="900" alt="Install and launch with Homebrew">
-</p>
+<a name="install-with-homebrew"></a>
+
+## 🚀 Install with Homebrew
 
 ```sh
 brew tap shamil-developer/codex-menu https://github.com/shamil-developer/codex-menu.git
 brew install shamil-developer/codex-menu/codex-menu
 codex-menu
 ```
-
-**Requires** macOS 13+ on Apple silicon or Intel, [Homebrew](https://brew.sh/) and Xcode Command Line Tools.
 
 ## Usage
 
@@ -59,7 +56,7 @@ brew untap shamil-developer/codex-menu
 <details>
 <summary><strong>Build from source</strong></summary>
 
-With Swift 5.9 or later, run these commands from the repository root.
+Both [Homebrew](https://brew.sh/) and manual builds use the Xcode Command Line Tools with Swift 5.9 or later. To build manually, run these commands from the repository root.
 
 ```sh
 make test
