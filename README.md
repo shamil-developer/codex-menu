@@ -1,33 +1,99 @@
-# Codex Menu
+<h1 align="center">
+  <img src="Resources/AppIcon.svg" width="88" height="88" alt="">
+  <br>
+  Codex Menu
+</h1>
 
-**See your OpenAI Codex usage limits and reset times in the macOS menu bar.** Codex Menu is a small, native app focused on Codex: no dashboard to open and no API key to configure.
+<p align="center">See your remaining Codex usage and reset times in the macOS menu bar.</p>
 
-macOS 13 or later · Apple Silicon and Intel · 8 interface languages
+<p align="center">
+  <a href="https://github.com/shamil-developer/codex-menu/releases/latest"><img src="https://img.shields.io/github/v/release/shamil-developer/codex-menu?label=release&amp;color=7352C4&amp;labelColor=382D53" alt="Latest Codex Menu release"></a>
+  <a href="#installation"><img src="https://img.shields.io/badge/macOS-13%2B-7352C4?logo=apple&amp;logoColor=white&amp;labelColor=382D53" alt="macOS 13 or later"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-7352C4?labelColor=382D53" alt="MIT license"></a>
+</p>
 
-![Codex Menu interface illustration: a menu bar indicator and a card with weekly and five-hour limits](docs/preview.svg)
+<p align="center">
+  <img src="docs/preview.svg" width="760" alt="The menu bar shows 24% left for five hours. The card also shows 72% left for the week and both reset times.">
+</p>
 
-## Install with Homebrew
+## Installation
+
+Requires macOS 13 or later on Apple silicon or Intel.
+
+### Install with Homebrew
+
+To build and install the app locally, you’ll need [Homebrew](https://brew.sh/) and up-to-date Xcode Command Line Tools.
 
 ```sh
 brew install shamil-developer/tap/codex-menu
+```
+
+### Launch
+
+Sign in to the Codex desktop app or CLI, then run this in Terminal.
+
+```sh
 codex-menu
 ```
 
-Homebrew builds the app on your Mac using the Xcode Command Line Tools. Install and sign in to Codex for macOS or the Codex CLI to see your limits. Codex Menu appears in the menu bar.
+Look for the robot in the menu bar. Hover to see your limits or right-click for **Settings** and **Quit**.
 
-## What it shows
+[Update](https://github.com/shamil-developer/homebrew-tap#update) · [Uninstall](https://github.com/shamil-developer/homebrew-tap#uninstall)
 
-- **Remaining usage.** The menu bar shows one percentage. If Codex reports two limits, it shows the one with the lower percentage remaining.
-- **Reset times.** Hover over the indicator to see each limit and when it resets. If Codex reports extra resets, the card also shows their count and any expiry dates.
-- **Connection status.** A green dot means the last request succeeded. A red dot means the app cannot read fresh data. Hover over the indicator to see the reason.
-- **Eight languages.** English, Russian, Spanish, French, German, Portuguese, Japanese, and Simplified Chinese. The app follows your macOS language settings and uses English if no supported language matches.
+## Features
 
-## Build from source
+📊 **Remaining usage** — The menu bar shows the lowest percentage left across your limits.
 
-1. Install Xcode Command Line Tools with Swift 5.9 or later. You do not need the full Xcode app.
-2. Clone this repository.
-3. Open Terminal in the project folder.
-4. Run `make run`.
+🕒 **Reset times** — See when each limit resets, how many extra resets you have and when they expire.
+
+🟢 **Connection status** — Green means the last check succeeded. Hover over a red dot to see the error.
+
+🌐 **Eight languages** — Codex Menu follows your macOS language settings, with English as the fallback.
+
+<details>
+<summary>Supported languages</summary>
+
+English, Russian, Spanish, French, German, Portuguese, Japanese and Simplified Chinese.
+
+</details>
+
+## Settings and troubleshooting
+
+Right-click the robot and choose **Settings**.
+
+| Setting | Options |
+| --- | --- |
+| **Check every** | 30 seconds, 1 minute (default) or 5 minutes. |
+| **Path to Codex** | Select **Choose File…** to locate the Codex executable manually. |
+
+<details>
+<summary><strong>Codex Menu can’t find Codex or read my limits</strong></summary>
+
+Check that you’re signed in to Codex. If you need to set the path manually, use the executable for your installation.
+
+- **Desktop app** — `/Applications/Codex.app/Contents/Resources/codex`
+- **CLI** — Run `command -v codex` in Terminal to find the path.
+
+For diagnostics, open **Console** and filter for `dev.codexmenu.local`. macOS manages log retention. Codex Menu does not log credentials, account data or response bodies.
+
+</details>
+
+## How it works
+
+Codex Menu reads limits from the local Codex app server at launch, when you open the card and at your chosen interval. It also listens for limit updates.
+
+The app uses your existing Codex sign-in. You don’t need an API key. Checking limits doesn’t start a model or use a reset.
+
+<details>
+<summary><strong>Build from source</strong></summary>
+
+Install the Xcode Command Line Tools with Swift 5.9 or later. The standalone tools include everything needed to build the app.
+
+```sh
+git clone https://github.com/shamil-developer/codex-menu.git
+cd codex-menu
+make run
+```
 
 | Command | Result |
 | --- | --- |
@@ -36,19 +102,7 @@ Homebrew builds the app on your Mac using the Xcode Command Line Tools. Install 
 | `make test` | Run the unit tests with sample data. No Codex account is needed. |
 | `make help` | List the available commands. |
 
-## Settings and troubleshooting
-
-Right-click the indicator and select **Settings**. The window shows the Codex executable and the check interval. Choose **30 seconds**, **1 minute** (the default), or **5 minutes**.
-
-If Codex is not found, select **Choose File…**. For the CLI, run `command -v codex` in Terminal to find the file. The desktop app includes its executable at `Codex.app/Contents/Resources/codex`.
-
-For diagnostics, open **Console** and filter for `dev.codexmenu.local`. macOS manages log retention. The app does not log credentials, account data, or response bodies.
-
-## How it works
-
-The app reads limits through the local Codex app server. It reads them at startup, when you open the card, and at the selected interval. It also listens for limit updates.
-
-Codex Menu uses your existing Codex sign-in. It does not ask for an API key, start a model, or use a reset.
+</details>
 
 ## License
 
