@@ -4,6 +4,8 @@ import SwiftUI
 import CodexMenuCore
 #endif
 
+private let refreshIntervalKey = "codexRefreshSeconds"
+
 struct LimitCard: View {
     @ObservedObject var usage: Usage
     private static let codexIcon: NSImage? = {
@@ -89,7 +91,7 @@ struct LimitCard: View {
 @MainActor
 private struct SettingsCard: View {
     @ObservedObject var usage: Usage
-    @State var interval: RefreshInterval
+    @AppStorage(refreshIntervalKey) private var interval = RefreshInterval.minute
     let choosePath: () -> Void
     let changeInterval: (RefreshInterval) -> Void
 
@@ -126,9 +128,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var hovering = false
     private var fallback: Timer?
     private var settingsWindow: NSWindow?
-    private let refreshKey = "codexRefreshSeconds"
     private var refreshInterval: RefreshInterval {
-        RefreshInterval(storedSeconds: UserDefaults.standard.integer(forKey: refreshKey))
+        RefreshInterval(storedSeconds: UserDefaults.standard.integer(forKey: refreshIntervalKey))
     }
     private var hoverWork: DispatchWorkItem?
     private var localClick: Any?
@@ -344,12 +345,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         if let existing = settingsWindow {
             window = existing
         } else {
-            let card = SettingsCard(usage: usage, interval: refreshInterval, choosePath: { [weak self] in
+            let card = SettingsCard(usage: usage, choosePath: { [weak self] in
                 self?.chooseCodexFile()
             }, changeInterval: { [weak self] interval in
-                guard let self else { return }
-                UserDefaults.standard.set(interval.rawValue, forKey: self.refreshKey)
-                self.scheduleFallback(interval)
+                self?.scheduleFallback(interval)
             })
             window = NSWindow(contentViewController: NSHostingController(rootView: card))
             window.styleMask = [.titled, .closable, .miniaturizable]
