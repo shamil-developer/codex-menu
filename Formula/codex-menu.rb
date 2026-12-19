@@ -1,8 +1,8 @@
 class CodexMenu < Formula
   desc "Show Codex usage limits and reset times in the macOS menu bar"
   homepage "https://github.com/shamil-developer/codex-menu"
-  url "https://github.com/shamil-developer/codex-menu/archive/refs/tags/v1.1.0.tar.gz"
-  sha256 "537fbf61f272682be4b76febcf5ee626703d109189bdf89449f3e5e20fec682a"
+  url "https://github.com/shamil-developer/codex-menu/archive/refs/tags/v1.1.1.tar.gz"
+  sha256 "3370178f9c7abceb1f4e241e89def94f5ccc6bb6fb33a63a1a128beae019c3c5"
   license "MIT"
 
   depends_on macos: :ventura
