@@ -12,6 +12,15 @@ struct Launcher {
             print(L10n.text("settings"))
             return
         }
+        if CommandLine.arguments.contains("--setup-login") {
+            do {
+                try LoginItem.setUpOnce()
+            } catch {
+                fputs("Could not set up Codex Menu at login. Check Login Items in System Settings. \(error.localizedDescription)\n", stderr)
+                exit(EXIT_FAILURE)
+            }
+            return
+        }
         if CommandLine.arguments.contains("--probe") {
             let usage = Usage()
             usage.refresh()

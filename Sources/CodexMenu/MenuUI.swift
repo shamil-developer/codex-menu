@@ -1,4 +1,5 @@
 import AppKit
+import OSLog
 import SwiftUI
 #if SWIFT_PACKAGE
 import CodexMenuCore
@@ -181,6 +182,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         if CommandLine.arguments.contains("--settings-test") {
             runSettingsSmokeTest()
             return
+        }
+        // A plain brew install skips the optional setup command. Do not
+        // register a development build or a test run as a login item.
+        if Bundle.main.object(forInfoDictionaryKey: "CodexMenuHomebrew") as? Bool == true {
+            do {
+                try LoginItem.setUpOnce()
+            } catch {
+                Logger(subsystem: "dev.codexmenu.local", category: "LoginItem")
+                    .error("Login item registration failed: \(error.localizedDescription, privacy: .public)")
+            }
         }
         usage.refresh()
         scheduleFallback(refreshInterval)

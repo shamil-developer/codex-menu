@@ -1,4 +1,5 @@
 import Foundation
+import ServiceManagement
 import CodexMenuCore
 import Darwin
 
@@ -36,6 +37,9 @@ final class CodexMenuCoreTests {
             ("other durations and a bad sibling", suite.testOtherDurationAndMalformedSibling),
             ("Codex executable selection", suite.testCodexExecutableSelection),
             ("refresh interval options and default", suite.testRefreshInterval),
+            ("login setup runs once and respects removal", suite.testLoginItemOnce),
+            ("login setup respects macOS approval and existing items", suite.testLoginItemStatus),
+            ("login setup never retries after an error", suite.testLoginItemError),
             ("language selection and translation catalogues", suite.testLocalizations),
             ("clamped percentage", suite.testRemainingIsClamped),
             ("Codex quota bucket and unrelated events", suite.testCodexBucketWinsAndOtherEventsAreIgnored),
@@ -127,6 +131,52 @@ final class CodexMenuCoreTests {
         equal(RefreshInterval(storedSeconds: 300), .fiveMinutes)
         equal(RefreshInterval(storedSeconds: 0), .minute)
         equal(RefreshInterval(storedSeconds: 42), .minute)
+    }
+
+    private func withLoginDefaults(_ body: (UserDefaults) throws -> Void) throws {
+        let name = "dev.codexmenu.tests.\(UUID().uuidString)"
+        let defaults = try unwrap(UserDefaults(suiteName: name))
+        defer { defaults.removePersistentDomain(forName: name) }
+        try body(defaults)
+    }
+
+    func testLoginItemOnce() throws {
+        for initial in [SMAppService.Status.notRegistered, .notFound] {
+            try withLoginDefaults { defaults in
+                var count = 0
+                try LoginItem.setUpOnce(defaults: defaults, status: { initial }) { count += 1 }
+                equal(count, 1)
+                // The user removes the item in System Settings, then opens a new version.
+                try LoginItem.setUpOnce(defaults: defaults, status: { .notRegistered }) { count += 1 }
+                equal(count, 1)
+            }
+        }
+    }
+
+    func testLoginItemStatus() throws {
+        for initial in [SMAppService.Status.enabled, .requiresApproval] {
+            try withLoginDefaults { defaults in
+                for status in [initial, .notRegistered] {
+                    try LoginItem.setUpOnce(defaults: defaults, status: { status }) {
+                        self.expect(false, "Unexpected login item registration")
+                    }
+                }
+            }
+        }
+    }
+
+    func testLoginItemError() throws {
+        try withLoginDefaults { defaults in
+            do {
+                try LoginItem.setUpOnce(defaults: defaults, status: { .notRegistered }) {
+                    throw CocoaError(.userCancelled)
+                }
+                expect(false, "Registration error was swallowed")
+            } catch CocoaError.userCancelled {}
+            try LoginItem.setUpOnce(defaults: defaults, status: { .notRegistered }) {
+                self.expect(false, "Retried login setup")
+            }
+        }
     }
 
     func testLocalizations() {

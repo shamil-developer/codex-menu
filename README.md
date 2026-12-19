@@ -18,27 +18,30 @@
 
 ## Installation
 
-Requires macOS 13 or later on Apple silicon or Intel.
+Requires macOS 13 or later on Apple silicon or Intel, [Homebrew](https://brew.sh/) and up-to-date Xcode Command Line Tools.
 
 ### Install with Homebrew
 
-To build and install the app locally, you’ll need [Homebrew](https://brew.sh/) and up-to-date Xcode Command Line Tools.
+This repository also serves as the Homebrew tap. Homebrew builds Codex Menu on your Mac.
 
 ```sh
-brew install shamil-developer/tap/codex-menu
+brew tap shamil-developer/codex-menu https://github.com/shamil-developer/codex-menu.git
+brew install shamil-developer/codex-menu/codex-menu && codex-menu --setup-login
 ```
 
-### Launch
+The setup command adds Codex Menu to **Open at Login** once and exits. If you skip it, the first launch handles setup. To turn it off, remove Codex Menu in **System Settings → General → Login Items & Extensions**. The app respects that choice across updates.
 
-Sign in to the Codex desktop app or CLI, then run this in Terminal.
+### Launch now
+
+Sign in to the Codex desktop app or CLI. To start Codex Menu before your next login, run this in Terminal.
 
 ```sh
 codex-menu
 ```
 
-Look for the robot in the menu bar. Hover to see your limits or right-click for **Settings** and **Quit**.
+Hover over the robot in the menu bar to see your limits. Right-click for **Settings** or **Quit**. Quitting keeps the app closed for the rest of your session unless you reopen it.
 
-[Update](https://github.com/shamil-developer/homebrew-tap#update) · [Uninstall](https://github.com/shamil-developer/homebrew-tap#uninstall)
+[Update](#update) · [Uninstall](#uninstall) · [Moving from the old tap](#moving-from-the-old-tap) · [Formula](https://github.com/shamil-developer/codex-menu/blob/main/Formula/codex-menu.rb)
 
 ## Features
 
@@ -77,6 +80,35 @@ Check that you’re signed in to Codex. If you need to set the path manually, us
 For diagnostics, open **Console** and filter for `dev.codexmenu.local`. macOS manages log retention. Codex Menu does not log credentials, account data or response bodies.
 
 </details>
+
+## Update
+
+Quit Codex Menu, then update and reopen it.
+
+```sh
+brew update
+brew upgrade codex-menu
+codex-menu
+```
+
+## Uninstall
+
+Quit Codex Menu and remove it from **Open at Login** if it’s listed. Then run the following commands.
+
+```sh
+brew uninstall codex-menu
+brew untap shamil-developer/codex-menu
+```
+
+## Moving from the old tap
+
+If you installed from `shamil-developer/tap`, quit Codex Menu and run this once. Your settings stay in place.
+
+```sh
+HOMEBREW_NO_AUTO_UPDATE=1 brew tap shamil-developer/codex-menu https://github.com/shamil-developer/codex-menu.git
+HOMEBREW_NO_AUTO_UPDATE=1 brew reinstall shamil-developer/codex-menu/codex-menu && codex-menu --setup-login
+brew untap shamil-developer/tap
+```
 
 ## How it works
 
