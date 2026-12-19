@@ -99,7 +99,9 @@ final class Usage: ObservableObject {
         }
         do {
             try child.run()
-            send("initialize", params: ["clientInfo": ["name": "codex_menubar", "version": "0.1.0"]])
+            let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String
+            let clientInfo = ["name": "codex_menubar", "version": version ?? "0.0.0-dev"]
+            send("initialize", params: ["clientInfo": clientInfo])
         } catch { stop(); fail(.launchFailed) }
     }
 
