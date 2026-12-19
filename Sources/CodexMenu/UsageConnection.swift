@@ -32,7 +32,9 @@ final class Usage: ObservableObject {
     private let log = Logger(subsystem: "dev.codexmenu.local", category: "Connection")
     private let defaults = UserDefaults.standard
     private let pathKey = "codexExecutablePath"
+    private let proxyKey = "codexProxyURL"
     private var customPath: String? { defaults.string(forKey: pathKey) }
+    var proxy: ProxyConfiguration { ProxyConfiguration(defaults.string(forKey: proxyKey) ?? "") ?? .automatic }
     private var executable: CodexExecutable {
         CodexExecutable.resolve(
             selectedPath: customPath,
@@ -51,6 +53,17 @@ final class Usage: ObservableObject {
     func setCustomPath(_ path: String) {
         defaults.set(path, forKey: pathKey)
         log.notice("Changed Codex executable preference")
+        stop()
+        refresh()
+    }
+
+    func setProxy(_ configuration: ProxyConfiguration) {
+        guard configuration != proxy else { return }
+        if configuration == .automatic {
+            defaults.removeObject(forKey: proxyKey)
+        } else {
+            defaults.set(configuration.address, forKey: proxyKey)
+        }
         stop()
         refresh()
     }
@@ -82,6 +95,7 @@ final class Usage: ObservableObject {
         let child = Process(), inPipe = Pipe(), outPipe = Pipe()
         child.executableURL = URL(fileURLWithPath: path)
         child.arguments = ["app-server"]
+        child.environment = proxy.environment(for: ProcessInfo.processInfo.environment)
         child.currentDirectoryURL = FileManager.default.homeDirectoryForCurrentUser
         child.standardInput = inPipe
         child.standardOutput = outPipe
