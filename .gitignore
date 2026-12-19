@@ -9,7 +9,6 @@ xcuserdata/
 
 # Local build products and diagnostics
 *.app/
-*.dmg
 *.zip
 *.log
 

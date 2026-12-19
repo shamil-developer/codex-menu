@@ -6,9 +6,14 @@ macOS 13 or later · Apple Silicon and Intel · 8 interface languages
 
 ![Codex Menu interface illustration: a menu bar indicator and a card with weekly and five-hour limits](docs/preview.svg)
 
-[![Download for macOS](docs/download-macos.svg)](https://github.com/shamil-developer/codex-menu/releases/latest/download/Codex-Menu.dmg)
+## Install with Homebrew
 
-One disk image for Apple Silicon and Intel. The app is not notarized. macOS may ask you to confirm the first launch.
+```sh
+brew install shamil-developer/tap/codex-menu
+codex-menu
+```
+
+Homebrew builds the app on your Mac using the Xcode Command Line Tools. Install and sign in to Codex for macOS or the Codex CLI to see your limits. Codex Menu appears in the menu bar.
 
 ## What it shows
 
@@ -17,19 +22,7 @@ One disk image for Apple Silicon and Intel. The app is not notarized. macOS may 
 - **Connection status.** A green dot means the last request succeeded. A red dot means the app cannot read fresh data. Hover over the indicator to see the reason.
 - **Eight languages.** English, Russian, Spanish, French, German, Portuguese, Japanese, and Simplified Chinese. The app follows your macOS language settings and uses English if no supported language matches.
 
-## Run on your Mac
-
-You need **macOS 13 or later**, on Apple Silicon or Intel. Install Codex for macOS or the Codex CLI, then sign in.
-
-### Install the app
-
-1. Download and open `Codex-Menu.dmg`.
-2. Drag **Codex Menu** into **Applications**.
-3. Open **Codex Menu** from Applications. The indicator appears in the menu bar, not in the Dock.
-
-If macOS blocks the first launch, follow [Apple’s instructions for apps that are not notarized](https://support.apple.com/en-us/102445). After you try to open the app, go to **System Settings → Privacy & Security** and select **Open Anyway** if you trust the download.
-
-### Build from source
+## Build from source
 
 1. Install Xcode Command Line Tools with Swift 5.9 or later. You do not need the full Xcode app.
 2. Clone this repository.
@@ -42,8 +35,6 @@ If macOS blocks the first launch, follow [Apple’s instructions for apps that a
 | `make build` | Build the universal app at `dist/Codex Menu.app`. |
 | `make test` | Run the unit tests with sample data. No Codex account is needed. |
 | `make help` | List the available commands. |
-
-The local build is signed ad hoc and is not notarized. macOS can block the first launch if you copy this build to another Mac.
 
 ## Settings and troubleshooting
 

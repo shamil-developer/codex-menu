@@ -6,6 +6,7 @@ mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources" .build/app-bundle/modul
 /usr/bin/plutil -lint Resources/Info.plist
 cp Resources/Info.plist "$app/Contents/Info.plist"
 cp Resources/AppIcon.icns "$app/Contents/Resources/AppIcon.icns"
+cp LICENSE "$app/Contents/Resources/LICENSE"
 for translations in Sources/CodexMenuCore/Localizations/*.lproj; do
   /usr/bin/plutil -lint "$translations/Localizable.strings"
   cp -R "$translations" "$app/Contents/Resources/"
