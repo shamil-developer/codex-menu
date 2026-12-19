@@ -8,24 +8,22 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-7956CC?labelColor=30254A" alt="MIT license"></a>
 </p>
 
-**Codex Menu** shows the lowest percentage left across your Codex limits. It uses your existing sign-in and reads usage from the local `codex app-server`.
-
-## Install with Homebrew
-
-Requires macOS 13+ on Apple silicon or Intel, [Homebrew](https://brew.sh/) and the Xcode Command Line Tools.
+<p align="center">
+  <a name="install-with-homebrew"></a>
+  <img src="docs/brew.svg" width="900" alt="Install and launch with Homebrew">
+</p>
 
 ```sh
 brew tap shamil-developer/codex-menu https://github.com/shamil-developer/codex-menu.git
 brew install shamil-developer/codex-menu/codex-menu
-```
-
-Sign in to the Codex desktop app or CLI, then launch Codex Menu.
-
-```sh
 codex-menu
 ```
 
+**Requires** macOS 13+ on Apple silicon or Intel, [Homebrew](https://brew.sh/) and Xcode Command Line Tools.
+
 ## Usage
+
+Sign in to the Codex desktop app or CLI. **Codex Menu** reads limits from the local `codex app-server` and shows the lowest remaining percentage in the menu bar.
 
 | Menu bar | Details |
 | --- | --- |

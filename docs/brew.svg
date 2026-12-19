@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="80" viewBox="0 0 900 80" role="img" aria-labelledby="title">
+  <title id="title">Install and launch with Homebrew on macOS 13 or later</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="0.3">
+      <stop stop-color="#241c3f"/>
+      <stop offset=".65" stop-color="#48317e"/>
+      <stop offset="1" stop-color="#6944bb"/>
+    </linearGradient>
+    <clipPath id="bounds">
+      <rect width="900" height="80" rx="12"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#bounds)">
+    <rect width="900" height="80" fill="url(#bg)"/>
+    <g fill="none" stroke="#d5c5ff" opacity=".18">
+      <circle cx="770" cy="195" r="153"/>
+      <circle cx="770" cy="195" r="168"/>
+      <circle cx="770" cy="195" r="183"/>
+      <circle cx="770" cy="195" r="198"/>
+      <circle cx="770" cy="195" r="213"/>
+      <circle cx="770" cy="195" r="228"/>
+    </g>
+    <rect x="22" y="18" width="44" height="44" rx="12" fill="#47346c" stroke="#8870b9"/>
+    <path d="M35 32l8 8-8 8m10 0h9" stroke="#e4d9ff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <text x="84" y="49" font-family="-apple-system,BlinkMacSystemFont,Helvetica,sans-serif" font-weight="650" font-size="26" fill="white">Install and launch with Homebrew</text>
+    <rect x="749" y="23" width="126" height="34" rx="17" fill="#312156" stroke="#ad93ed"/>
+    <text x="812" y="46" text-anchor="middle" font-size="16" font-weight="600" font-family="Helvetica,sans-serif" fill="#e9dfff">macOS 13+</text>
+  </g>
+</svg>
