@@ -1,89 +1,47 @@
-<h1 align="center">
-  <img src="Resources/AppIcon.svg" width="88" height="88" alt="">
-  <br>
-  Codex Menu
-</h1>
-
-<p align="center">See your remaining Codex usage and reset times in the macOS menu bar.</p>
-
 <p align="center">
-  <a href="https://github.com/shamil-developer/codex-menu/releases/latest"><img src="https://img.shields.io/github/v/release/shamil-developer/codex-menu?label=release&amp;color=7352C4&amp;labelColor=382D53" alt="Latest Codex Menu release"></a>
-  <a href="#installation"><img src="https://img.shields.io/badge/macOS-13%2B-7352C4?logo=apple&amp;logoColor=white&amp;labelColor=382D53" alt="macOS 13 or later"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-7352C4?labelColor=382D53" alt="MIT license"></a>
+  <img src="docs/preview.svg" width="900" alt="Codex Menu in the macOS menu bar, showing 24% left in the five-hour window and 72% left for the week.">
 </p>
 
 <p align="center">
-  <img src="docs/preview.svg" width="760" alt="The menu bar shows 24% left for five hours. The card also shows 72% left for the week and both reset times.">
+  <a href="https://github.com/shamil-developer/codex-menu/releases/latest"><img src="https://img.shields.io/github/v/release/shamil-developer/codex-menu?label=release&amp;color=7956CC&amp;labelColor=30254A" alt="Latest release"></a>
+  <a href="#install-with-homebrew"><img src="https://img.shields.io/badge/macOS-13%2B-7956CC?logo=apple&amp;labelColor=30254A" alt="macOS 13 or later"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-7956CC?labelColor=30254A" alt="MIT license"></a>
 </p>
 
-## Installation
+**Codex Menu** shows the lowest percentage left across your Codex limits. It uses your existing sign-in and reads usage from the local `codex app-server`.
 
-Requires macOS 13 or later on Apple silicon or Intel, [Homebrew](https://brew.sh/) and up-to-date Xcode Command Line Tools.
+## Install with Homebrew
 
-### Install with Homebrew
-
-This repository also serves as the Homebrew tap. Homebrew builds Codex Menu on your Mac.
+Requires macOS 13+ on Apple silicon or Intel, [Homebrew](https://brew.sh/) and the Xcode Command Line Tools.
 
 ```sh
 brew tap shamil-developer/codex-menu https://github.com/shamil-developer/codex-menu.git
 brew install shamil-developer/codex-menu/codex-menu
 ```
 
-### Launch
-
-Sign in to the Codex desktop app or CLI, then run this in Terminal.
+Sign in to the Codex desktop app or CLI, then launch Codex Menu.
 
 ```sh
 codex-menu
 ```
 
-Hover over the robot in the menu bar to see your limits. Right-click for **Settings** or **Quit**.
+## Usage
 
-On first launch, Codex Menu adds itself to **Open at Login**. You can remove it in **System Settings → General → Login Items & Extensions**. Codex Menu won’t add itself again.
-
-[Update](#update) · [Uninstall](#uninstall) · [Moving from the old tap](#moving-from-the-old-tap) · [Formula](https://github.com/shamil-developer/codex-menu/blob/main/Formula/codex-menu.rb)
-
-## Features
-
-📊 **Remaining usage** — The menu bar shows the lowest percentage left across your limits.
-
-🕒 **Reset times** — See when each limit resets, how many extra resets you have and when they expire.
-
-🟢 **Connection status** — Green means the last check succeeded. Hover over a red dot to see the error.
-
-🌐 **Eight languages** — Codex Menu follows your macOS language settings, with English as the fallback.
-
-<details>
-<summary>Supported languages</summary>
-
-English, Russian, Spanish, French, German, Portuguese, Japanese and Simplified Chinese.
-
-</details>
-
-## Settings and troubleshooting
-
-Right-click the robot and choose **Settings**.
-
-| Setting | Options |
+| Menu bar | Details |
 | --- | --- |
-| **Check every** | 30 seconds, 1 minute (default) or 5 minutes. |
-| **Path to Codex** | Select **Choose File…** to locate the Codex executable manually. |
+| `24% · 5 h` | You have 24% left in your five-hour window. |
+| **Hover or click** | See all limits, reset times and available extra resets. |
+| **Right-click** | Choose **Settings** or **Quit**. |
+| **Settings** | Choose the Codex executable and set the refresh interval to 30 seconds, 1 minute (default) or 5 minutes. |
+
+On first launch, Codex Menu adds itself to **Open at Login**. Remove it in **System Settings → General → Login Items & Extensions** and it stays off.
 
 <details>
-<summary><strong>Codex Menu can’t find Codex or read my limits</strong></summary>
+<summary><strong>Update or uninstall</strong></summary>
 
-Check that you’re signed in to Codex. If you need to set the path manually, use the executable for your installation.
+Quit Codex Menu before updating or uninstalling.
 
-- **Desktop app** — `/Applications/Codex.app/Contents/Resources/codex`
-- **CLI** — Run `command -v codex` in Terminal to find the path.
-
-For diagnostics, open **Console** and filter for `dev.codexmenu.local`. macOS manages log retention. Codex Menu does not log credentials, account data or response bodies.
-
-</details>
-
-## Update
-
-Quit Codex Menu, then update and reopen it.
+**Update**
 
 ```sh
 brew update
@@ -91,52 +49,31 @@ brew upgrade codex-menu
 codex-menu
 ```
 
-## Uninstall
-
-Quit Codex Menu and remove it from **Open at Login** if it’s listed. Then run the following commands.
+**Uninstall**
 
 ```sh
 brew uninstall codex-menu
 brew untap shamil-developer/codex-menu
 ```
 
-## Moving from the old tap
-
-If you installed from `shamil-developer/tap`, quit Codex Menu and run this once. Your settings stay in place.
-
-```sh
-HOMEBREW_NO_AUTO_UPDATE=1 brew tap shamil-developer/codex-menu https://github.com/shamil-developer/codex-menu.git
-HOMEBREW_NO_AUTO_UPDATE=1 brew reinstall shamil-developer/codex-menu/codex-menu
-brew untap shamil-developer/tap
-codex-menu
-```
-
-## How it works
-
-Codex Menu reads limits from the local Codex app server at launch, when you open the card and at your chosen interval. It also listens for limit updates.
-
-The app uses your existing Codex sign-in. You don’t need an API key. Checking limits doesn’t start a model or use a reset.
+</details>
 
 <details>
 <summary><strong>Build from source</strong></summary>
 
-Install the Xcode Command Line Tools with Swift 5.9 or later. The standalone tools include everything needed to build the app.
+With Swift 5.9 or later, run these commands from the repository root.
 
 ```sh
-git clone https://github.com/shamil-developer/codex-menu.git
-cd codex-menu
+make test
 make run
 ```
 
-| Command | Result |
-| --- | --- |
-| `make run` | Build and open the app. |
-| `make build` | Build the universal app at `dist/Codex Menu.app`. |
-| `make test` | Run the unit tests with sample data. No Codex account is needed. |
-| `make help` | List the available commands. |
+`make build` creates a universal app at `dist/Codex Menu.app`.
 
 </details>
 
-## License
+---
 
-[MIT](LICENSE). Codex Menu is unofficial and is not affiliated with OpenAI. The preview uses the Codex icon to identify the installed app. Codex and its icon belong to OpenAI. Codex Menu loads the icon locally and does not bundle it with the app.
+[MIT](LICENSE) · [Releases](https://github.com/shamil-developer/codex-menu/releases) · [Homebrew formula](https://github.com/shamil-developer/codex-menu/blob/main/Formula/codex-menu.rb)
+
+Codex Menu is an independent project unaffiliated with OpenAI.
