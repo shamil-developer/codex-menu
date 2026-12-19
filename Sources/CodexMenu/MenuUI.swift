@@ -183,8 +183,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             runSettingsSmokeTest()
             return
         }
-        // A plain brew install skips the optional setup command. Do not
-        // register a development build or a test run as a login item.
+        // Keep development builds out of Login Items.
         if Bundle.main.object(forInfoDictionaryKey: "CodexMenuHomebrew") as? Bool == true {
             do {
                 try LoginItem.setUpOnce()

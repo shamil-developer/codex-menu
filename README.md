@@ -26,20 +26,20 @@ This repository also serves as the Homebrew tap. Homebrew builds Codex Menu on y
 
 ```sh
 brew tap shamil-developer/codex-menu https://github.com/shamil-developer/codex-menu.git
-brew install shamil-developer/codex-menu/codex-menu && codex-menu --setup-login
+brew install shamil-developer/codex-menu/codex-menu
 ```
 
-The setup command adds Codex Menu to **Open at Login** once and exits. If you skip it, the first launch handles setup. To turn it off, remove Codex Menu in **System Settings → General → Login Items & Extensions**. The app respects that choice across updates.
+### Launch
 
-### Launch now
-
-Sign in to the Codex desktop app or CLI. To start Codex Menu before your next login, run this in Terminal.
+Sign in to the Codex desktop app or CLI, then run this in Terminal.
 
 ```sh
 codex-menu
 ```
 
-Hover over the robot in the menu bar to see your limits. Right-click for **Settings** or **Quit**. Quitting keeps the app closed for the rest of your session unless you reopen it.
+Hover over the robot in the menu bar to see your limits. Right-click for **Settings** or **Quit**.
+
+On first launch, Codex Menu adds itself to **Open at Login**. You can remove it in **System Settings → General → Login Items & Extensions**. Codex Menu won’t add itself again.
 
 [Update](#update) · [Uninstall](#uninstall) · [Moving from the old tap](#moving-from-the-old-tap) · [Formula](https://github.com/shamil-developer/codex-menu/blob/main/Formula/codex-menu.rb)
 
@@ -106,8 +106,9 @@ If you installed from `shamil-developer/tap`, quit Codex Menu and run this once.
 
 ```sh
 HOMEBREW_NO_AUTO_UPDATE=1 brew tap shamil-developer/codex-menu https://github.com/shamil-developer/codex-menu.git
-HOMEBREW_NO_AUTO_UPDATE=1 brew reinstall shamil-developer/codex-menu/codex-menu && codex-menu --setup-login
+HOMEBREW_NO_AUTO_UPDATE=1 brew reinstall shamil-developer/codex-menu/codex-menu
 brew untap shamil-developer/tap
+codex-menu
 ```
 
 ## How it works
