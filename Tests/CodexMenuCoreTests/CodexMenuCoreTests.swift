@@ -36,6 +36,7 @@ final class CodexMenuCoreTests {
             ("two windows and the lower remaining percentage", suite.testMostUsedWindowSetsTheHeadline),
             ("other durations and a bad sibling", suite.testOtherDurationAndMalformedSibling),
             ("Codex executable selection", suite.testCodexExecutableSelection),
+            ("proxy URL validation and child environment", suite.testProxyConfiguration),
             ("refresh interval options and default", suite.testRefreshInterval),
             ("login setup runs once and respects removal", suite.testLoginItemOnce),
             ("login setup respects macOS approval and existing items", suite.testLoginItemStatus),
@@ -62,6 +63,32 @@ final class CodexMenuCoreTests {
 
     private func window(_ minutes: Int, _ used: Double, reset: Double = 1_800_000_000) -> [String: Any] {
         ["windowDurationMins": minutes, "usedPercent": used, "resetsAt": reset]
+    }
+
+    func testProxyConfiguration() throws {
+        let inherited = ["PATH": "/usr/bin", "https_proxy": "http://old.example:8080",
+                         "NO_PROXY": "*", "no_proxy": "example.com"]
+        let automatic = try unwrap(ProxyConfiguration(" \n "))
+        equal(automatic, .automatic)
+        equal(automatic.environment(for: inherited), inherited)
+
+        let address = "http://proxy.example:3128"
+        let configured = try unwrap(ProxyConfiguration(" \(address) "))
+        equal(configured.address, address)
+        let environment = configured.environment(for: inherited)
+        for key in ["HTTP_PROXY", "HTTPS_PROXY", "ALL_PROXY", "http_proxy", "https_proxy", "all_proxy"] {
+            equal(environment[key], address)
+        }
+        equal(environment["PATH"], inherited["PATH"])
+        expect(environment["NO_PROXY"] == nil)
+        expect(environment["no_proxy"] == nil)
+        expect(ProxyConfiguration("https://[::1]:8080") != nil)
+
+        for invalid in ["proxy.example:8080", "http://", "http://proxy.example:0",
+                        "http://proxy.example:65536", "ftp://proxy.example", "http://user:password@proxy.example",
+                        "http://proxy.example/resource", "http://proxy.example/?q=1"] {
+            expect(ProxyConfiguration(invalid) == nil, "accepted \(invalid)")
+        }
     }
 
     func testWeeklyWindowCanBePrimaryOrSecondary() throws {

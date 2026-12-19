@@ -89,10 +89,15 @@ struct LimitCard: View {
     }
 }
 
+// Use the property wrapper on SDKs that also expose a State macro.
+private typealias SettingsFieldState<Value> = SwiftUI.State<Value>
+
 @MainActor
 private struct SettingsCard: View {
     @ObservedObject var usage: Usage
     @AppStorage(refreshIntervalKey) private var interval = RefreshInterval.minute
+    @SettingsFieldState private var proxyDraft = ""
+    @SettingsFieldState private var invalidProxy = false
     let choosePath: () -> Void
     let changeInterval: (RefreshInterval) -> Void
 
@@ -108,6 +113,21 @@ private struct SettingsCard: View {
                 Button(L10n.text("choose"), action: choosePath)
             }
             Divider()
+            VStack(alignment: .leading, spacing: 6) {
+                Text(L10n.text("proxy")).font(.subheadline.weight(.medium))
+                HStack {
+                    TextField(L10n.text("proxy"), text: $proxyDraft, prompt: Text("http://proxy.example:8080"))
+                        .labelsHidden()
+                        .onSubmit(saveProxy)
+                        .onChange(of: proxyDraft) { _ in invalidProxy = false }
+                    Button(L10n.text("apply_proxy"), action: saveProxy)
+                }
+                Text(L10n.text(invalidProxy ? "invalid_proxy" : "proxy_help"))
+                    .font(.caption)
+                    .foregroundStyle(invalidProxy ? Color.red : Color.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            Divider()
             Picker(L10n.text("frequency"), selection: $interval) {
                 Text(L10n.text("seconds")).tag(RefreshInterval.halfMinute)
                 Text(L10n.text("minute")).tag(RefreshInterval.minute)
@@ -117,6 +137,17 @@ private struct SettingsCard: View {
         }
         .padding(15)
         .frame(width: 380, alignment: .leading)
+        .onAppear { proxyDraft = usage.proxy.address }
+    }
+
+    private func saveProxy() {
+        guard let proxy = ProxyConfiguration(proxyDraft) else {
+            invalidProxy = true
+            return
+        }
+        usage.setProxy(proxy)
+        proxyDraft = proxy.address
+        invalidProxy = false
     }
 }
 
